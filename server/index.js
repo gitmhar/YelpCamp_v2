@@ -37,22 +37,30 @@ db.once("open", () => {
   console.log("Database connected!");
 });
 
-const whiteList = ["https://yelpcamp-0xlg.onrender.com"];
+// const whiteList = [
+//   "http://localhost:5173",
+//   "https://yelpcamp-0xlg.onrender.com",
+// ];
 
-const corsOptions = {
-  origin: function (origin, callback) {
-    if (!origin || whiteList.indexOf(origin) !== -1) {
-      callback(null, true);
-    } else {
-      callback(new Error("Not allowed by CORS"));
-    }
-  },
-  credentials: true,
-};
+// const corsOptions = {
+//   origin: function (origin, callback) {
+//     if (!origin || whiteList.indexOf(origin) !== -1) {
+//       callback(null, true);
+//     } else {
+//       callback(new Error("Not allowed by CORS"));
+//     }
+//   },
+//   credentials: true,
+// };
 
 // Middleware
 
-app.use(cors(corsOptions));
+app.use(
+  cors({
+    origin: "https://yelpcamp-0xlg.onrender.com",
+    credentials: true,
+  }),
+);
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());

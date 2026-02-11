@@ -72,8 +72,8 @@ module.exports.login = async (req, res) => {
     res.cookie("token", token, {
       httpOnly: true, // Prevents JavaScript from reading the cookie
       secure: process.env.NODE_ENV === "production", // Only sends over HTTPS in production
-      sameSite: "Lax", // Helps prevent CSRF attacks
-      maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days in milliseconds
+      sameSite: process.env.NODE_ENV === "production" ? "None" : "Lax", // Helps prevent CSRF attacks
+      maxAge: 7 * 24 * 60 * 60 * 1000, 
     });
 
     res.status(200).json({
