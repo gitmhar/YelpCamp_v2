@@ -195,7 +195,7 @@ server/
     </p>
     <p>
       GitHub: https://github.com/gitmhar <br />
-      LinkedIn: https://linkedin.com/in/yourprofile
+      LinkedIn: www.linkedin.com/in/john-mhar-castañeda
     </p>
     <hr />
     <p align="center">🔥 Built with passion and deployed to production 🔥</p>
