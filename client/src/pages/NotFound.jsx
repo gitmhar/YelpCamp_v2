@@ -1,6 +1,10 @@
 import { Box, Container, Typography } from "@mui/material";
+import { useEffect } from "react";
 
 export default function NotFound() {
+  useEffect(() => {
+    document.title="Page doesnt exist" 
+  })
   return (
     <Container maxWidth="sm">
       <Box

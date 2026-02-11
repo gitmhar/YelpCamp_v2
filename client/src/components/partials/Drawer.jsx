@@ -1,67 +1,75 @@
-import { useState } from "react";
+import { useContext } from "react";
 import Box from "@mui/material/Box";
 import Drawer from "@mui/material/Drawer";
-import Button from "@mui/material/Button";
 import List from "@mui/material/List";
-import Divider from "@mui/material/Divider";
 import ListItem from "@mui/material/ListItem";
 import ListItemButton from "@mui/material/ListItemButton";
-import ListItemIcon from "@mui/material/ListItemIcon";
 import ListItemText from "@mui/material/ListItemText";
-import InboxIcon from "@mui/icons-material/MoveToInbox";
-import MailIcon from "@mui/icons-material/Mail";
 import { Link } from "react-router-dom";
+import { AuthContext } from "../../contexts/AuthContext";
 
 const pages = ["Home", "Campgrounds", "New Campgrounds"];
 
 export default function NavDrawer({ isOpen, closeDrawer }) {
-  const [open, setOpen] = useState(false);
-
-  const toggleDrawer = (newOpen) => () => {
-    setOpen(newOpen);
-  };
+  const { currentUser } = useContext(AuthContext);
+  const pages = currentUser
+    ? [
+        { name: "Home", path: "/" },
+        { name: "Campgrounds", path: "/campgrounds" },
+        { name: "New Campgrounds", path: "/new-campgrounds" },
+      ]
+    : [
+        { name: "Home", path: "/" },
+        { name: "Campgrounds", path: "/campgrounds" },
+      ];
 
   const DrawerList = (
-    <Box sx={{ width: 250 }} role="presentation" onClick={closeDrawer}>
+    <Box
+      sx={{
+        width: "auto",
+        backgroundColor: "#1e1e1e",
+        color: "white",
+        pb: 2,
+      }}
+      role="presentation"
+      onClick={closeDrawer}
+    >
       <List>
-        {pages.map((text, index) => (
-          <ListItem key={text} disablePadding>
+        {pages.map((page) => (
+          <ListItem key={page.name} disablePadding>
             <ListItemButton
               component={Link}
-              to={
-                text === "Home"
-                  ? "/"
-                  : `/${text.toLowerCase().replace(/\s+/g, "-")}`
-              }
+              to={page.path}
+              sx={{ textAlign: "center", py: 2 }}
             >
-              {/* <ListItemIcon>
-                {index % 2 === 0 ? <InboxIcon /> : <MailIcon />}
-              </ListItemIcon> */}
-              <ListItemText primary={text} />
+              <ListItemText
+                primary={page.name}
+                primaryTypographyProps={{
+                  fontSize: "1.1rem",
+                  fontWeight: 500,
+                  fontFamily: "'Inter', sans-serif",
+                }}
+              />
             </ListItemButton>
           </ListItem>
         ))}
       </List>
-      {/* <Divider /> */}
-      {/* <List>
-        {['All mail', 'Trash', 'Spam'].map((text, index) => (
-          <ListItem key={text} disablePadding>
-            <ListItemButton>
-              <ListItemIcon>
-                {index % 2 === 0 ? <InboxIcon /> : <MailIcon />}
-              </ListItemIcon>
-              <ListItemText primary={text} />
-            </ListItemButton>
-          </ListItem>
-        ))}
-      </List> */}
     </Box>
   );
 
   return (
     <div>
-      {/* <Button onClick={toggleDrawer(true)}>Open drawer</Button> */}
-      <Drawer open={isOpen} onClose={closeDrawer}>
+      <Drawer
+        anchor="top"
+        open={isOpen}
+        onClose={closeDrawer}
+        PaperProps={{
+          sx: {
+            backgroundColor: "#1e1e1e",
+            boxShadow: "10px 0 15px -3px rgba(0,0,0,0.5)",
+          },
+        }}
+      >
         {DrawerList}
       </Drawer>
     </div>

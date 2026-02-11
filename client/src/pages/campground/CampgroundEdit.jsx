@@ -40,6 +40,7 @@ export default function CampgroundEdit() {
   const navigate = useNavigate();
 
   useEffect(() => {
+    document.title = "Edit Campground | YelpCamp"
     let isMounted = true;
     const fetchData = async () => {
       if (loading) return;

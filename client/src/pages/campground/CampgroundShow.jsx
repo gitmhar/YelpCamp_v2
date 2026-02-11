@@ -38,6 +38,17 @@ export default function CampgroundShow() {
   const { currentUser } = useContext(AuthContext);
   const navigate = useNavigate();
 
+  useEffect(() => {
+    if (campground && campground.title) {
+      document.title = `${campground.title} | YelpCamp`;
+    } else {
+      document.title = "Loading Campground... | YelpCamp";
+    }
+    return () => {
+      document.title = "YelpCamp";
+    };
+  }, [campground]);
+
   const loadData = async () => {
     setIsLoading(true);
     setError(null);
@@ -116,7 +127,7 @@ export default function CampgroundShow() {
   }
   if (!campground) return <div>Loading...</div>;
 
-  return ( 
+  return (
     <Container maxWidth="md" sx={{ mt: 4, mb: 4 }}>
       <Button
         startIcon={<ArrowBackIcon />}

@@ -1,7 +1,12 @@
 import { Link } from "react-router-dom";
 import { Button, Container, Typography, Box } from "@mui/material";
+import { useEffect } from "react";
 
 export default function Home() {
+  useEffect(() => {
+    document.title = "Home | YelpCamp";
+  });
+
   return (
     <Box
       sx={{

@@ -9,6 +9,7 @@ export default function CampgroundIndex() {
   const [campground, setCampground] = useState([]);
 
   useEffect(() => {
+    document.title="All Campgrounds | YelpCamp"
     const getCamps = async () => {
       const data = await fetchCampgrounds();
       setCampground(data);

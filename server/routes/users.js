@@ -3,7 +3,7 @@ const rateLimit = require("express-rate-limit");
 const router = express.Router();
 const passport = require("passport");
 const { registrationSchema, loginSchema } = require("../schemas/schemas");
-const { validateUser, isLoggedIn } = require("../middleware/validation");
+const { validateUser, restoreUser } = require("../middleware/validation");
 const auth = require("../controllers/auth");
 
 const authLimiter = rateLimit({
@@ -23,10 +23,14 @@ router.post(
   auth.registration,
 );
 
-router.get("/check-auth", isLoggedIn, (req, res) => {
+router.get("/check-auth", restoreUser, (req, res) => {
+  if (req.user) {
+    return res.status(200).json({ success: true, user: req.user });
+  }
+
   res.status(200).json({
     success: true,
-    user: req.user,
+    user: null,
   });
 });
 
@@ -38,6 +42,6 @@ router.post(
   auth.login,
 );
 
-router.post("/logout", auth.logout)
+router.post("/logout", auth.logout);
 
 module.exports = router;

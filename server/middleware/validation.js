@@ -21,6 +21,22 @@ module.exports.isLoggedIn = (req, res, next) => {
   }
 };
 
+module.exports.restoreUser = (req, res, next) => {
+  const token = req.cookies.token;
+
+  if (!token) {
+    return next();
+  }
+
+  try {
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    req.user = decoded;
+    next();
+  } catch (error) {
+    next();
+  }
+};
+
 module.exports.isValidId = (paramName = "id") => {
   return (req, res, next) => {
     const idToValidate = req.params[paramName];

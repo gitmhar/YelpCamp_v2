@@ -35,6 +35,7 @@ export default function NewCampground() {
   const navigate = useNavigate();
 
   useEffect(() => {
+    document.title="New Campground | YelpCamp"
     if (loading) return;
 
     if (!currentUser) {

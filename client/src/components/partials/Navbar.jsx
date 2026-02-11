@@ -17,8 +17,6 @@ import { Link, useNavigate } from "react-router-dom";
 import { AuthContext } from "../../contexts/AuthContext";
 import toast from "react-hot-toast";
 
-const pages = ["Home", "Campgrounds", "New Campgrounds"];
-
 function NavBar() {
   const [anchorElNav, setAnchorElNav] = useState(null);
   const [anchorElUser, setAnchorElUser] = useState(null);
@@ -76,11 +74,20 @@ function NavBar() {
   };
 
   return (
-    <AppBar position="static">
+    <AppBar
+      position="static"
+      sx={{
+        backgroundColor: "#1e1e1e", // Semi-transparent white
+        backdropFilter: "blur(10px)", // The "Glass" effect
+        color: "#2d3436", // Darker text instead of white
+        boxShadow: "none", // Remove the heavy Android shadow
+        borderBottom: "1px solid rgba(0, 0, 0, 0.1)", // Subtle separator
+      }}
+    >
       <Container maxWidth="xl">
         <Toolbar disableGutters>
           {/* LOGO - Desktop */}
-          <AdbIcon sx={{ display: { xs: "none", md: "flex" }, mr: 1 }} />
+          {/* <AdbIcon sx={{ display: { xs: "none", md: "flex" }, mr: 1 }} /> */}
           <Typography
             variant="h6"
             noWrap
@@ -89,14 +96,15 @@ function NavBar() {
             sx={{
               mr: 2,
               display: { xs: "none", md: "flex" },
-              fontFamily: "monospace",
-              fontWeight: 700,
-              letterSpacing: ".3rem",
-              color: "inherit",
+              fontWeight: 800, // Extra bold
+              fontFamily: "'Inter', sans-serif", // Clean, modern font
+              letterSpacing: "-0.05rem", // Tighter spacing feels more like a brand
+              color: "primary.main", // Use your theme color
               textDecoration: "none",
+              textTransform: "lowercase", // Modern brands often use lowercase
             }}
           >
-            YELPCAMP
+            yelp<span style={{ color: "#d35400" }}>camp</span>
           </Typography>
 
           {/* MOBILE HAMBURGER (Left Side) */}
@@ -118,15 +126,18 @@ function NavBar() {
             component={Link}
             to="/"
             sx={{
+              mr: 2,
               display: { xs: "flex", md: "none" },
               flexGrow: 1,
-              fontFamily: "monospace",
-              fontWeight: 700,
-              color: "inherit",
+              fontWeight: 800, // Extra bold
+              fontFamily: "'Inter', sans-serif", // Clean, modern font
+              letterSpacing: "-0.05rem", // Tighter spacing feels more like a brand
+              color: "primary.main", // Use your theme color
               textDecoration: "none",
+              textTransform: "lowercase", // Modern brands often use lowercase
             }}
           >
-            YELPCAMP
+            yelp<span style={{ color: "#d35400" }}>camp</span>
           </Typography>
 
           {/* CENTER PAGES (Desktop) */}
@@ -136,7 +147,17 @@ function NavBar() {
                 key={page.name}
                 component={Link}
                 to={page.path}
-                sx={{ my: 2, color: "white", display: "block" }}
+                sx={{
+                  my: 2,
+                  mx: 1, // Add side spacing
+                  color: "#c6cdcf",
+                  fontWeight: 500,
+                  textTransform: "none", // Remove the ALL CAPS (classic Android look)
+                  "&:hover": {
+                    backgroundColor: "rgba(255, 247, 247, 0.04)",
+                    borderRadius: "8px",
+                  },
+                }}
               >
                 {page.name}
               </Button>
@@ -148,13 +169,37 @@ function NavBar() {
             {/* 1. Desktop Auth Buttons (Only show Login/Registration if logged out) */}
             {!currentUser && (
               <Box sx={{ display: { xs: "none", md: "flex" } }}>
-                <Button component={Link} to="/login" sx={{ color: "white" }}>
+                <Button
+                  component={Link}
+                  to="/login"
+                  sx={{
+                    my: 2,
+                    mx: 1, // Add side spacing
+                    color: "#c6cdcf",
+                    fontWeight: 500,
+                    textTransform: "none", // Remove the ALL CAPS (classic Android look)
+                    "&:hover": {
+                      backgroundColor: "rgba(255, 247, 247, 0.04)",
+                      borderRadius: "8px",
+                    },
+                  }}
+                >
                   Login
                 </Button>
                 <Button
                   component={Link}
                   to="/registration"
-                  sx={{ color: "white" }}
+                  sx={{
+                    my: 2,
+                    mx: 1, // Add side spacing
+                    color: "#c6cdcf",
+                    fontWeight: 500,
+                    textTransform: "none", // Remove the ALL CAPS (classic Android look)
+                    "&:hover": {
+                      backgroundColor: "rgba(255, 247, 247, 0.04)",
+                      borderRadius: "8px",
+                    },
+                  }}
                 >
                   Registration
                 </Button>
@@ -162,62 +207,98 @@ function NavBar() {
             )}
 
             {/* 2. User Menu (Avatar shows on all screens if logged in, or can be mobile-only) */}
-            {currentUser && (
-              <>
-                <Tooltip title="Open settings">
-                  <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
-                    <Avatar
-                      alt={currentUser.username}
-                      sx={{ bgcolor: "secondary.main" }}
-                    >
-                      {currentUser.username[0].toUpperCase()}
-                    </Avatar>
-                  </IconButton>
-                </Tooltip>
-                <Menu
-                  sx={{ mt: "45px" }}
-                  anchorEl={anchorElUser}
-                  open={Boolean(anchorElUser)}
-                  onClose={handleCloseUserMenu}
-                  anchorOrigin={{ vertical: "top", horizontal: "right" }}
-                  transformOrigin={{ vertical: "top", horizontal: "right" }}
+            <Tooltip title="Open settings">
+              <IconButton
+                onClick={handleOpenUserMenu}
+                sx={{
+                  p: 0,
+                  display: currentUser ? "flex" : { xs: "flex", md: "none" },
+                }}
+              >
+                <Avatar
+                  alt={currentUser?.username || "Guest"}
+                  sx={{ bgcolor: currentUser ? "secondary.main" : "grey.500" }}
                 >
-                  <MenuItem disabled>
-                    <Typography
-                      sx={{ textAlign: "center", fontWeight: "bold" }}
-                    >
-                      {currentUser.username}
-                    </Typography>
-                  </MenuItem>
-                  <hr />
-                  {authSettings.map((setting) => (
+                  {currentUser ? currentUser.username[0].toUpperCase() : null}
+                </Avatar>
+              </IconButton>
+            </Tooltip>
+            <Menu
+              PaperProps={{
+                elevation: 0,
+                sx: {
+                  mt: 1.5,
+                  borderRadius: "12px",
+                  filter: "drop-shadow(0px 2px 8px rgba(0,0,0,0.15))",
+                  overflow: "visible",
+                  "&:before": {
+                    content: '""',
+                    display: "block",
+                    position: "absolute",
+                    top: 0,
+                    right: 14,
+                    width: 10,
+                    height: 10,
+                    bgcolor: "background.paper",
+                    transform: "translateY(-50%) rotate(45deg)",
+                    zIndex: 0,
+                  },
+                },
+              }}
+              anchorEl={anchorElUser}
+              open={Boolean(anchorElUser)}
+              onClose={handleCloseUserMenu}
+              anchorOrigin={{ vertical: "top", horizontal: "right" }}
+              transformOrigin={{ vertical: "top", horizontal: "right" }}
+            >
+              {currentUser
+                ? // LOGGED IN VIEW
+                  [
+                    <>
+                      <MenuItem disabled>
+                        <Typography
+                          sx={{ textAlign: "center", fontWeight: "bold" }}
+                        >
+                          {currentUser.username}
+                        </Typography>
+                      </MenuItem>
+                      <hr />
+                      {authSettings.map((setting) => (
+                        <MenuItem
+                          key={setting.name}
+                          component={setting.path ? Link : "li"}
+                          to={setting.path}
+                          onClick={() => {
+                            if (setting.onClick) setting.onClick();
+                            handleCloseUserMenu();
+                          }}
+                        >
+                          <Typography sx={{ textAlign: "center" }}>
+                            {setting.name}
+                          </Typography>
+                        </MenuItem>
+                      ))}
+                    </>,
+                  ]
+                : [
                     <MenuItem
-                      key={setting.name}
-                      component={setting.path ? Link : "li"}
-                      to={setting.path}
-                      onClick={() => {
-                        if (setting.onClick) setting.onClick();
-                        handleCloseUserMenu();
-                      }}
+                      key="login"
+                      component={Link}
+                      to="/login"
+                      onClick={handleCloseUserMenu}
                     >
-                      <Typography sx={{ textAlign: "center" }}>
-                        {setting.name}
-                      </Typography>
-                    </MenuItem>
-                  ))}
-                </Menu>
-              </>
-            )}
-
-            {/* 3. Mobile Guest Avatar (Optional: if you want a menu for logged-out mobile users) */}
-            {!currentUser && (
-              <Box sx={{ display: { xs: "flex", md: "none" } }}>
-                <IconButton onClick={handleOpenUserMenu}>
-                  <Avatar />
-                </IconButton>
-                {/* Re-use the Menu logic above for Login/Register mobile items */}
-              </Box>
-            )}
+                      <Typography>Login</Typography>
+                    </MenuItem>,
+                    <MenuItem
+                      key="reg"
+                      component={Link}
+                      to="/registration"
+                      onClick={handleCloseUserMenu}
+                    >
+                      <Typography>Registration</Typography>
+                    </MenuItem>,
+                  ]}
+            </Menu>
           </Box>
         </Toolbar>
       </Container>
