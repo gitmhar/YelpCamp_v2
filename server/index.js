@@ -37,10 +37,7 @@ db.once("open", () => {
   console.log("Database connected!");
 });
 
-const whiteList = [
-  "http://localhost:5173",
-  "https://yelpcamp-0xlg.onrender.com",
-];
+const whiteList = ["https://yelpcamp-0xlg.onrender.com"];
 
 const corsOptions = {
   origin: function (origin, callback) {
